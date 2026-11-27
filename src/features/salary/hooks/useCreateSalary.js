@@ -38,8 +38,12 @@ const createSalary = async (salary) => {
 };
 
 // Create mutation hook
-export default function useCreateSalary() {
-  return useMutation({
-    mutationFn: createSalary,
-  });
-}
+return useMutation({
+  mutationFn: createSalary,
+
+  onSuccess: () => {
+    queryClient.invalidateQueries({
+      queryKey: ["currentSalaryStatus"],
+    });
+  },
+});
