@@ -46,7 +46,8 @@ export default function useCreateSalarySchedule() {
 
     onSuccess: () => {
       queryClient.invalidateQueries({
-        queryKey: ["salary-schedule"],
+        // queryKey: ["salary-schedule"],
+        queryKey: ["currentSalaryStatus"],
       });
     },
   });

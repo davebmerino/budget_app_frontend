@@ -52,7 +52,7 @@ export function ExpenseFields({
               value={date ?? ""}
               onChange={(e) => onDateChange(e.target.value)}
               aria-invalid={!!errors.date}
-              className="block w-full min-w-0 max-w-full rounded-2xl bg-vault-surface p-3 pl-9 text-sm text-foreground outline-none ring-primary focus:ring-2 dark:[color-scheme:dark]"
+              className="block w-full min-w-0 max-w-full rounded-2xl bg-vault-surface p-3 pl-9 text-sm text-foreground outline-none ring-primary focus:ring-2 dark:color-scheme:dark"
             />
           </div>
 

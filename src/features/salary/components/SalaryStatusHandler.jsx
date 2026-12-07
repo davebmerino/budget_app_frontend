@@ -8,7 +8,8 @@ export default function SalaryStatusHandler({
 }) {
   if (!status) return null;
 
-  if (!status.hasSchedule) {
+  // No salary schedule
+  if (status.hasSchedule === false) {
     return (
       <SetupSalaryScheduleDialog
         open={true}
@@ -17,13 +18,9 @@ export default function SalaryStatusHandler({
     );
   }
 
-  if (!status.hasSalary) {
-    return (
-      <MissingSalaryDialog
-        open={true}
-        onAddSalary={onAddSalary}
-      />
-    );
+  // Schedule exists but no salary for current period
+  if (status.hasSchedule === true && status.hasSalary === false) {
+    return <MissingSalaryDialog open={true} onAddSalary={onAddSalary} />;
   }
 
   return null;
